@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Product Enquiry
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-product-enquiry/
  * Description: Let customers ask a question about a product before buying. Questions are emailed to the store admin, listed in wp-admin, and staff replies are emailed back to the customer.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDENQ_VERSION', '1.0.1');
+define('HDENQ_VERSION', '1.0.2');
 define('HDENQ_DB_VERSION', '1.0.0');
 define('HDENQ_PLUGIN_FILE', __FILE__);
 define('HDENQ_PLUGIN_DIR', plugin_dir_path(__FILE__));

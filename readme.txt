@@ -5,7 +5,7 @@ Tags: product enquiry, ask a question, pre-sale questions, product inquiry, cont
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -76,6 +76,9 @@ Under WooCommerce > HDWebmobile > Product Enquiries, type a reply and send it --
 2. The Product Enquiries list and reply form under WooCommerce > HDWebmobile.
 
 == Changelog ==
+
+= 1.0.2 =
+* Improved: on the WooCommerce > HDWebmobile page, other HDWebmobile plugins that are on WordPress.org open WordPress's own plugin details window, where they can be installed. Plugins that are installed but inactive can be activated from their card.
 
 = 1.0.1 =
 * Declares compatibility with the WooCommerce Cart and Checkout blocks.
