@@ -23,7 +23,8 @@ final class HDENQ_Frontend
 
     private function __construct()
     {
-        add_action('woocommerce_single_product_summary', array($this, 'render_form'), 35);
+        add_action('woocommerce_single_product_summary', array($this, 'render_in_summary'), 35);
+        add_filter('render_block', array($this, 'append_after_add_to_cart'), 20, 2);
         add_action('template_redirect', array($this, 'handle_submission'));
         add_action('wp_enqueue_scripts', array($this, 'maybe_enqueue_assets'));
     }
@@ -35,10 +36,49 @@ final class HDENQ_Frontend
         }
     }
 
-    public function render_form()
+    /**
+     * Block themes print everything hooked into the product summary above the price and the
+     * options, which would push the add to cart button below this form. There the form
+     * follows the add to cart block instead.
+     */
+    public function render_in_summary()
+    {
+        if (!self::has_add_to_cart_block()) {
+            $this->render_form();
+        }
+    }
+
+    public function append_after_add_to_cart($block_content, $block)
+    {
+        static $done = false;
+
+        $name = isset($block['blockName']) ? $block['blockName'] : '';
+        if ($done || !in_array($name, array('woocommerce/add-to-cart-form', 'woocommerce/add-to-cart-with-options'), true)
+            || !is_singular('product') || !self::has_add_to_cart_block()) {
+            return $block_content;
+        }
+
+        ob_start();
+        $this->render_form(wc_get_product(get_queried_object_id()));
+        $form = ob_get_clean();
+        $done = true;
+
+        return $block_content . $form;
+    }
+
+    /** False for classic themes and for templates without the block: the summary hook is used then. */
+    private static function has_add_to_cart_block()
+    {
+        global $_wp_current_template_content;
+
+        return wp_is_block_theme() && false !== strpos((string) $_wp_current_template_content, 'wp:woocommerce/add-to-cart-');
+    }
+
+    public function render_form($item = null)
     {
         global $product;
-        if (!$product) {
+        $item = $item ? $item : $product;
+        if (!$item) {
             return;
         }
 
@@ -55,7 +95,7 @@ final class HDENQ_Frontend
         echo '<h3>' . esc_html__('Ask a question about this product', 'hdwebmobile-product-enquiry') . '</h3>';
         echo '<form method="post" class="hdenq-enquiry-form">';
         wp_nonce_field(self::NONCE_ACTION, 'hdenq_nonce');
-        printf('<input type="hidden" name="hdenq_product_id" value="%d" />', esc_attr($product->get_id()));
+        printf('<input type="hidden" name="hdenq_product_id" value="%d" />', esc_attr($item->get_id()));
 
         // Honeypot: a field real visitors never see or fill, hidden purely with CSS
         // (not type="hidden", since some bots skip those) -- any non-empty value

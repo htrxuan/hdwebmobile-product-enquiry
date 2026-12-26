@@ -5,7 +5,7 @@ Tags: product enquiry, ask a question, pre-sale questions, product inquiry, cont
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,6 +81,9 @@ Under WooCommerce > HDWebmobile > Product Enquiries, type a reply and send it --
 
 == Changelog ==
 
+= 1.0.4 =
+* Fix: on block themes the question form no longer sits above the price, product options and Add to cart button. It now follows the Add to cart section.
+
 = 1.0.3 =
 * New: an optional "Look up on WordPress.org" button on the WooCommerce > HDWebmobile page. When an administrator turns it on, newly released HDWebmobile plugins can be installed from that page. It is off by default; see External services in this readme.
 
@@ -93,3 +96,8 @@ Under WooCommerce > HDWebmobile > Product Enquiries, type a reply and send it --
 
 = 1.0.0 =
 * Initial release: product-page enquiry form, admin email notification, reply-by-email from wp-admin, honeypot spam protection, output escaped everywhere a customer-submitted value is displayed.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+The question form no longer pushes Add to cart down on block themes.
